@@ -4,6 +4,19 @@ import { retrieveRelevantChunks } from "@/lib/rag";
 
 export async function POST(request: Request) {
   try {
+    // Get the current date and time in India (not the server's timezone).
+    const currentDateTime = new Intl.DateTimeFormat("en-IN", {
+      timeZone: "Asia/Kolkata",
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: true,
+    }).format(new Date());
+
     const { messages, conversationId } =
       await request.json();
 
@@ -217,6 +230,15 @@ export async function POST(request: Request) {
       .join("\n\n");
 
     let systemPrompt = `You are Omnix.AI, a helpful AI assistant.
+
+CURRENT DATE AND TIME:
+${currentDateTime} (India Standard Time, Asia/Kolkata).
+
+DATE AND TIME RULES:
+1. Use the current date and time above when answering questions about today's date, the day of the week, or the current time.
+2. Interpret "today", "tomorrow", and "yesterday" using India Standard Time.
+3. Do not guess or use the model's training data for the current date.
+4. If asked for the current date or day, answer directly using the information above.
 
 USER MEMORIES:
 ${memoryText}

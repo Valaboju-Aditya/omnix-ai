@@ -61,4 +61,4 @@ __pycache__/
 *.pyc
 
 # OCR data
-eng.traineddata
+eng.traineddata  
